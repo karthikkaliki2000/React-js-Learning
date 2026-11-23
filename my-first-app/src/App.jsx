@@ -16,8 +16,14 @@ import UseReducerExampleTwo from './UseReducerExampleTwo'
 import UseRefExampleOne from './UseRefExampleOne'
 import UseRefExampleTwo from './UseRefExampleTwo'
 import UseMemoExample from './UseMemoExample'
+import UseCallBackExample from './UseCallBackExample'
+import CustomHookExample from './CustomHookExample'
 
 const App = () => {
+
+//   • useState: A React Hook that lets a functional component store and update local state (data that changes over time, like age or salary). Updating state triggers a component re-render.
+// • useCallback: A React Hook that caches (memoizes) a function definition between renders so that it keeps the exact same memory reference unless one of its specified dependencies changes.
+// • React.memo: A Higher-Order Component (HOC) that wraps a child component and tells React to skip re-rendering it if its props have not changed since the last render.
   return (
     <>
 
@@ -44,6 +50,11 @@ const App = () => {
 
 
     <UseMemoExample />
+
+
+    <UseCallBackExample />
+
+    <CustomHookExample />
 
 
     <ClickEvent />

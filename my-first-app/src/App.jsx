@@ -17,7 +17,10 @@ import UseRefExampleOne from './UseRefExampleOne'
 import UseRefExampleTwo from './UseRefExampleTwo'
 import UseMemoExample from './UseMemoExample'
 import UseCallBackExample from './UseCallBackExample'
-import CustomHookExample from './CustomHookExample'
+import CustomHookExampleOne from './CustomHookExampleOne'
+import CustomHookExampleTwo from './CustomHookExampleTwo'
+import CustomHookExampleThree from './CustomHookExampleThree'
+import CustomHookExampleFour from './CustomHookExampleFour'
 
 const App = () => {
 
@@ -54,7 +57,10 @@ const App = () => {
 
     <UseCallBackExample />
 
-    <CustomHookExample />
+    <CustomHookExampleOne />
+    <CustomHookExampleTwo />
+     <CustomHookExampleThree />
+     <CustomHookExampleFour />
 
 
     <ClickEvent />

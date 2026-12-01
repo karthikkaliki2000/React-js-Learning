@@ -21,6 +21,16 @@ import CustomHookExampleOne from './CustomHookExampleOne'
 import CustomHookExampleTwo from './CustomHookExampleTwo'
 import CustomHookExampleThree from './CustomHookExampleThree'
 import CustomHookExampleFour from './CustomHookExampleFour'
+import { Routes,Route } from 'react-router-dom'
+import NavBar from './Nav-Components/NavBar'
+import Home from './Nav-Components/Home'
+import About from './Nav-Components/About'
+import Contact from './Nav-Components/Contact'
+import Success from './Nav-Components/Success'
+import NotFound from './Nav-Components/NotFound'
+import Projects from './Nav-Components/Projects'
+import FeaturedProjects from './Nav-Components/Sub-Nav-Components/FeaturedProjects'
+import NewProjects from './Nav-Components/Sub-Nav-Components/NewProjects'
 
 const App = () => {
 
@@ -29,6 +39,22 @@ const App = () => {
 // • React.memo: A Higher-Order Component (HOC) that wraps a child component and tells React to skip re-rendering it if its props have not changed since the last render.
   return (
     <>
+   <NavBar />
+    <Routes>
+
+    <Route path='/' element={<Home/>}/>
+     <Route path='/about' element={<About/>}/>
+      <Route path='/contact' element={<Contact/>}/>
+      <Route path='/success' element={<Success/>}/>
+     <Route path='/projects' element={<Projects />}>
+  <Route path='new-projects' element={<NewProjects />} />
+  <Route path='featured-projects' element={<FeaturedProjects />} />
+</Route>
+
+
+        <Route path='*' element={<NotFound/>}/>
+    
+    </Routes>
 
     <UseStatePracticeOne />
     <UseStatePracticeTwo />

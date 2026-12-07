@@ -25,3 +25,11 @@
   color: #ffffff;
   background-color: #3b82f6;
 }
+
+
+.welcome-message {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  margin-right: 20px;
+}

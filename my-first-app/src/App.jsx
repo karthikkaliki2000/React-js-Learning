@@ -24,13 +24,22 @@ import CustomHookExampleFour from './CustomHookExampleFour'
 import { Routes,Route } from 'react-router-dom'
 import NavBar from './Nav-Components/NavBar'
 import Home from './Nav-Components/Home'
-import About from './Nav-Components/About'
+const LazyAbout = React.lazy(() => import('./Nav-Components/About')); 
 import Contact from './Nav-Components/Contact'
 import Success from './Nav-Components/Success'
 import NotFound from './Nav-Components/NotFound'
-import Projects from './Nav-Components/Projects'
+const Projects = React.lazy(()=>import('./Nav-Components/Projects'))
 import FeaturedProjects from './Nav-Components/Sub-Nav-Components/FeaturedProjects'
 import NewProjects from './Nav-Components/Sub-Nav-Components/NewProjects'
+import UsersData from './UsersData'
+import UserData from './Nav-Components/UserData'
+import { AuthProvider } from './context/Auth'
+import Login from './Login'
+import Logout from './Logout'
+import PrivateRoute from './PrivateRoute'
+import Table from './Fragments/Table'
+import ClickCounter from './Higher-Order-Components/ClickCounter'
+import OnHoverCounter from './Higher-Order-Components/OnHoverCounter'
 
 const App = () => {
 
@@ -38,24 +47,40 @@ const App = () => {
 // • useCallback: A React Hook that caches (memoizes) a function definition between renders so that it keeps the exact same memory reference unless one of its specified dependencies changes.
 // • React.memo: A Higher-Order Component (HOC) that wraps a child component and tells React to skip re-rendering it if its props have not changed since the last render.
   return (
-    <>
+    <AuthProvider>
    <NavBar />
     <Routes>
 
     <Route path='/' element={<Home/>}/>
-     <Route path='/about' element={<About/>}/>
-      <Route path='/contact' element={<Contact/>}/>
-      <Route path='/success' element={<Success/>}/>
-     <Route path='/projects' element={<Projects />}>
-  <Route path='new-projects' element={<NewProjects />} />
-  <Route path='featured-projects' element={<FeaturedProjects />} />
-</Route>
-
-
-        <Route path='*' element={<NotFound/>}/>
+    <Route path='/about' element={<React.Suspense fallback="Loading..."><LazyAbout /></React.Suspense>} />
+    <Route path='/contact' element={<Contact/>}/>
+    <Route path='/success' element={<Success/>}/>
+    <Route path='/projects' element={<React.Suspense fallback="Loading..."><Projects /></React.Suspense>}>
+        <Route index element={<NewProjects />} />
+        <Route path='new-projects' element={<NewProjects />} />
+        <Route path='featured-projects' element={<FeaturedProjects />} />
+    </Route>
+    <Route path='/users' element={<PrivateRoute> <UsersData /></PrivateRoute>}>
+      <Route index element={<UsersData />} />
+      <Route path="/users/:userId" element={<UserData />} />
+    </Route>
+    <Route path='/login' element={<Login/>}/>
+  
+    <Route path='/logout' element={<Logout/>}/>
+       
+   
+   
+   <Route path='*' element={<NotFound/>}/>
     
     </Routes>
 
+
+
+
+
+    <ClickCounter name="When you wrap a component in an HOC, the HOC becomes the outer shell. Any props passed from App.jsx hit the HOC first, so the HOC must forward them down using {...props} for your child component to receive them." />
+    <OnHoverCounter />
+    
     <UseStatePracticeOne />
     <UseStatePracticeTwo />
     <UseStatePracticeThree />
@@ -91,7 +116,7 @@ const App = () => {
 
     <ClickEvent />
     <CardContainer />
-    </>
+    </AuthProvider>
   )
 }
 

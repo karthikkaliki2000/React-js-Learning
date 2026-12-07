@@ -1,0 +1,69 @@
+.user-details-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333333;
+}
+
+/* Back Button Styling */
+.user-details-container a {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.user-details-container a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Header & Main Info */
+.user-details-container h1 {
+  margin: 0 0 16px 0;
+  font-size: 1.85rem;
+  color: #111827;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 12px;
+}
+
+/* Section Subheadings (Address & Company) */
+.user-details-container h3 {
+  margin: 24px 0 10px 0;
+  font-size: 1.15rem;
+  color: #1f2937;
+  border-left: 4px solid #2563eb;
+  padding-left: 10px;
+}
+
+/* Text Paragraphs */
+.user-details-container p {
+  margin: 8px 0;
+  line-height: 1.6;
+  color: #4b5563;
+  font-size: 0.98rem;
+}
+
+.user-details-container strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .user-details-container {
+    margin: 20px 16px;
+    padding: 20px;
+  }
+
+  .user-details-container h1 {
+    font-size: 1.5rem;
+  }
+}
